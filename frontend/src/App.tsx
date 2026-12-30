@@ -135,12 +135,15 @@ export default function App() {
         <div
           className="fixed inset-0 z-30 bg-black/50 lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
+          role="button"
+          aria-label="Close menu"
+          tabIndex={0}
         />
       )}
 
       {/* Dark green sidebar - fixed on desktop, slide-in on mobile */}
       <aside
-        className={`fixed left-0 top-0 z-20 h-screen w-64 flex-shrink-0 bg-emerald-900 text-white transition-transform lg:translate-x-0 ${
+        className={`fixed left-0 top-0 z-40 h-screen w-64 flex-shrink-0 bg-emerald-900 text-white transition-transform lg:translate-x-0 lg:z-20 ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -198,8 +201,8 @@ export default function App() {
       {/* Main content area - margin-left on desktop, none on mobile */}
       <div className="flex-1 flex flex-col min-w-0 lg:ml-64">
         {/* Top bar - fixed with search, notifications, profile */}
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between bg-white border-b border-slate-200 px-4 lg:px-6">
-          <div className="flex items-center gap-3 lg:gap-4">
+        <header className="sticky top-0 z-10 flex h-16 items-center justify-between bg-white border-b border-slate-200 px-3 lg:px-6">
+          <div className="flex items-center gap-2 lg:gap-4">
             {/* Hamburger menu button - mobile only */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -214,10 +217,10 @@ export default function App() {
                 )}
               </svg>
             </button>
-            <h2 className="text-lg font-semibold text-slate-900">{page.name}</h2>
+            <h2 className="text-base sm:text-lg font-semibold text-slate-900 truncate">{page.name}</h2>
           </div>
-          <div className="flex items-center gap-2 lg:gap-4">
-            {/* Search bar */}
+          <div className="flex items-center gap-1 sm:gap-2 lg:gap-4">
+            {/* Search bar - hidden on mobile */}
             <div className="hidden md:flex items-center bg-slate-100 rounded-lg px-3 py-2">
               <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -227,33 +230,35 @@ export default function App() {
                 placeholder="Search transactions, goals, loans..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="ml-2 bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none w-48 lg:w-64"
+                className="ml-2 bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none w-40 lg:w-64"
               />
             </div>
-            {/* Notifications */}
-            <button className="p-2 rounded-lg hover:bg-slate-100 relative">
+            {/* Notifications - hidden on mobile */}
+            <button className="hidden sm:block p-2 rounded-lg hover:bg-slate-100 relative">
               <svg className="h-5 w-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.788 6 10v4.159c0 .538.214 1.055.858 1.59 1.395L6 17h9" />
               </svg>
               <span className="absolute top-1 right-1 h-2 w-2 bg-red-500 rounded-full" />
             </button>
-            {/* Month/View selectors */}
-            <TextInput
-              type="month"
-              aria-label="Month"
-              className="!w-auto text-sm"
-              value={ui.month}
-              onChange={(e) => setUi({ month: e.target.value })}
-            />
-            <SelectInput
-              aria-label="View"
-              className="!w-auto text-sm"
-              value={ui.year ? "Year" : "Month"}
-              onChange={(e) => setUi({ year: e.target.value === "Year" })}
-            >
-              <option>Month</option>
-              <option>Year</option>
-            </SelectInput>
+            {/* Month/View selectors - hidden on mobile */}
+            <div className="hidden sm:flex items-center gap-2">
+              <TextInput
+                type="month"
+                aria-label="Month"
+                className="!w-auto text-sm"
+                value={ui.month}
+                onChange={(e) => setUi({ month: e.target.value })}
+              />
+              <SelectInput
+                aria-label="View"
+                className="!w-auto text-sm"
+                value={ui.year ? "Year" : "Month"}
+                onChange={(e) => setUi({ year: e.target.value === "Year" })}
+              >
+                <option>Month</option>
+                <option>Year</option>
+              </SelectInput>
+            </div>
             <SaveBadge state={saveState} />
           </div>
         </header>
