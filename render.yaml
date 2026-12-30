@@ -1,0 +1,12 @@
+# Render blueprint — single web service serving API + built frontend.
+services:
+  - type: web
+    name: my-financial-planner
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # set in the Render dashboard (Neon pooled connection string)
+      - key: PORT
+        value: "8001"
